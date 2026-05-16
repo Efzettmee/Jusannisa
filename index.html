@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jus Buah Annisa</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --g1:#0a1f0b;
+  --g2:#163718;
+  --g3:#1f5221;
+  --g4:#2d7d32;
+  --g5:#4caf50;
+  --g6:#a5d6a7;
+  --o1:#bf360c;
+  --o2:#e64a19;
+  --o3:#ff7043;
+  --o4:#ffab91;
+  --cr:#fffbf4;
+  --crd:#f5ead4;
+  --gd:#c9a84c;
+  --gd2:#e8c96a;
+  --wh:#ffffff;
+}
+
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.04)}}
+@keyframes glow{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes in-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes in-left{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+@keyframes in-right{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+@keyframes draw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+
+body{
+  background:var(--g1);
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:40px 16px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+/* BG decoration */
+.bg-blobs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);}
+.blob-1{width:500px;height:500px;top:-150px;left:-150px;background:rgba(31,82,33,0.35);}
+.blob-2{width:400px;height:400px;bottom:-120px;right:-100px;background:rgba(230,74,25,0.18);}
+.blob-3{width:300px;height:300px;top:45%;left:50%;transform:translate(-50%,-50%);background:rgba(45,125,50,0.15);}
+
+/* SVG decorative lines */
+.bg-svg{position:fixed;inset:0;pointer-events:none;z-index:0;width:100%;height:100%;}
+
+.wrap{position:relative;z-index:1;width:100%;max-width:1000px;}
+
+/* ══ CARD ══ */
+.card{
+  border-radius:28px;
+  overflow:hidden;
+  border:1.5px solid rgba(201,168,76,0.22);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04),
+    0 30px 80px rgba(0,0,0,0.6),
+    0 0 120px rgba(45,125,50,0.12);
+  animation:in-up .7s cubic-bezier(.16,1,.3,1) both;
+}
+
+/* ── Gold accent line top ── */
+.gold-line{
+  height:3px;
+  background:linear-gradient(90deg,transparent 0%,var(--gd) 30%,var(--gd2) 50%,var(--gd) 70%,transparent 100%);
+  background-size:200% 100%;
+  animation:shimmer 4s linear infinite;
+}
+
+/* ── Ticker ── */
+.ticker{
+  background:var(--g2);
+  height:36px;overflow:hidden;display:flex;align-items:center;
+  border-bottom:1px solid rgba(201,168,76,0.12);
+  position:relative;
+}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2;}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--g2),transparent);}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--g2),transparent);}
+.ticker-track{display:flex;white-space:nowrap;animation:mq 20s linear infinite;}
+.ti{
+  padding:0 24px;
+  font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gd);display:flex;align-items:center;gap:10px;
+}
+.ti-sep{width:5px;height:5px;border-radius:50%;background:rgba(201,168,76,0.35);}
+
+/* ── Main layout ── */
+.main{display:grid;grid-template-columns:440px 1fr;}
+
+/* ══════════ LEFT ══════════ */
+.lp{
+  background:var(--cr);
+  padding:0;
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+  border-right:1.5px solid rgba(201,168,76,0.15);
+}
+
+/* Left top hero section */
+.lp-hero{
+  background:var(--g1);
+  padding:32px 32px 0;
+  position:relative;overflow:hidden;
+  flex-shrink:0;
+}
+
+/* Radial glow behind fruits */
+.hero-glow{
+  position:absolute;
+  width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(45,125,50,0.45) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-30%);
+  pointer-events:none;
+  animation:glow 3s ease-in-out infinite;
+}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid rgba(201,168,76,0.4);
+  background:rgba(201,168,76,0.1);
+  padding:5px 16px;border-radius:100px;
+  font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gd2);
+  margin-bottom:18px;
+  animation:in-up .4s .1s both;
+}
+.hb-dot{width:5px;height:5px;border-radius:50%;background:var(--g5);animation:pulse 2s ease-in-out infinite;}
+
+.brand-block{animation:in-left .5s .2s both;margin-bottom:0;}
+.brand-pre{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(165,214,167,0.7);margin-bottom:6px;
+}
+.brand-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,6.5vw,80px);
+  font-weight:700;line-height:.88;
+  color:var(--wh);
+  letter-spacing:-.02em;
+}
+.brand-name span{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--gd),var(--o3),var(--gd2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+.brand-line{
+  width:0;height:1.5px;margin:14px 0 16px;border-radius:1px;
+  background:linear-gradient(90deg,var(--gd),var(--o3),var(--gd2),transparent);
+  animation:none;transition:none;
+}
+.brand-line.go{animation:in-left .8s .6s both;width:100%;}
+
+.tagline{
+  font-size:12px;font-weight:500;color:rgba(255,255,255,0.55);
+  line-height:1.6;margin-bottom:20px;max-width:280px;
+  animation:in-up .4s .4s both;
+}
+
+/* Fruit showcase strip */
+.fruit-strip{
+  display:flex;gap:0;margin:0 -32px;
+  border-top:1px solid rgba(255,255,255,0.06);
+  animation:in-up .5s .5s both;
+}
+.fc{
+  flex:1;
+  padding:14px 8px 10px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  border-right:1px solid rgba(255,255,255,0.05);
+  cursor:default;transition:background .2s;
+}
+.fc:last-child{border-right:none;}
+.fc:hover{background:rgba(45,125,50,0.15);}
+.fc-e{font-size:22px;animation:bob 3s ease-in-out infinite;}
+.fc:nth-child(1) .fc-e{animation-delay:0s}
+.fc:nth-child(2) .fc-e{animation-delay:.4s}
+.fc:nth-child(3) .fc-e{animation-delay:.8s}
+.fc:nth-child(4) .fc-e{animation-delay:1.2s}
+.fc:nth-child(5) .fc-e{animation-delay:.2s}
+.fc:nth-child(6) .fc-e{animation-delay:.6s}
+.fc:nth-child(7) .fc-e{animation-delay:1.0s}
+.fc:nth-child(8) .fc-e{animation-delay:1.4s}
+.fc-n{font-size:9px;font-weight:700;color:rgba(255,255,255,0.5);text-align:center;letter-spacing:.06em;}
+
+/* Bottom of left panel */
+.lp-bottom{
+  padding:24px 32px 28px;
+  flex:1;
+  display:flex;flex-direction:column;gap:16px;
+  background:var(--cr);
+  position:relative;
+}
+
+/* Decorative blob behind content */
+.lp-bottom::before{
+  content:'';position:absolute;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(45,125,50,0.06) 0%,transparent 70%);
+  bottom:-40px;right:-40px;pointer-events:none;
+}
+
+.section-tag{
+  font-size:9px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--g4);display:flex;align-items:center;gap:8px;
+}
+.section-tag::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(45,125,50,0.3),transparent);}
+
+/* Tagline pills row */
+.pills{display:flex;flex-wrap:wrap;gap:6px;animation:in-up .4s .6s both;}
+.pill{
+  padding:6px 14px;border-radius:100px;
+  font-size:11px;font-weight:600;
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid;
+  transition:all .2s;cursor:default;
+}
+.pill-g{background:rgba(45,125,50,0.1);border-color:rgba(45,125,50,0.25);color:#1a4a1c;}
+.pill-o{background:rgba(230,74,25,0.08);border-color:rgba(230,74,25,0.2);color:#8b2500;}
+.pill:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.1);}
+
+/* Contact card */
+.ccard{
+  background:var(--g1);
+  border-radius:18px;
+  border:1px solid rgba(201,168,76,0.2);
+  padding:18px 20px;
+  animation:in-up .5s .7s both;
+  position:relative;overflow:hidden;
+}
+.ccard::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gd),transparent);
+}
+.ccard-head{
+  font-size:9px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gd);margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.ccard-head::after{content:'';flex:1;height:1px;background:rgba(201,168,76,0.2);}
+.crow{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.crow:last-child{margin-bottom:0;}
+.cicon{
+  width:32px;height:32px;border-radius:10px;
+  background:rgba(45,125,50,0.25);border:1px solid rgba(45,125,50,0.4);
+  display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;
+}
+.ctext{color:#fff;font-size:13px;font-weight:700;}
+.csub{color:rgba(255,255,255,0.4);font-size:10px;font-weight:400;}
+
+/* ══════════ RIGHT ══════════ */
+.rp{
+  background:#fff;
+  padding:28px 26px 24px;
+  display:flex;flex-direction:column;gap:0;
+}
+
+.rp-head{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  margin-bottom:22px;animation:in-right .5s .2s both;
+}
+.rp-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;font-weight:700;line-height:1;
+  color:var(--g1);letter-spacing:-.01em;
+}
+.rp-title em{font-style:italic;color:var(--o2);}
+.fresh-tag{
+  display:flex;align-items:center;gap:5px;
+  background:#e8f5e9;border:1px solid #a5d6a7;
+  padding:5px 12px;border-radius:100px;
+  font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;
+  color:#1a4a1c;flex-shrink:0;
+}
+.ft-dot{width:5px;height:5px;border-radius:50%;background:var(--g5);animation:pulse 1.5s ease-in-out infinite;}
+
+/* Section label */
+.slabel{
+  display:flex;align-items:center;gap:8px;
+  font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(0,0,0,0.35);margin-bottom:10px;
+}
+.slabel-bar{width:3px;height:16px;border-radius:2px;background:var(--o2);}
+.slabel-bar.green{background:var(--g4);}
+.slabel::after{content:'';flex:1;height:1px;background:#f0f0f0;}
+
+/* Menu items */
+.mlist{display:flex;flex-direction:column;gap:5px;margin-bottom:18px;}
+
+.mi{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 14px;
+  border-radius:14px;
+  background:#fafafa;
+  border:1px solid #f0f0f0;
+  transition:all .22s;position:relative;overflow:hidden;
+  cursor:default;
+}
+.mi::after{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:0;background:var(--o2);border-radius:14px 0 0 14px;
+  transition:width .2s;
+}
+.mi:hover{background:#fff9f5;border-color:#ffd0be;transform:translateX(4px);box-shadow:0 4px 18px rgba(230,74,25,.08);}
+.mi:hover::after{width:3px;}
+.mi.food:hover{background:#f1f8e9;border-color:#c5e1a5;}
+.mi.food::after{background:var(--g4);}
+
+.mi-icon{
+  width:38px;height:38px;border-radius:12px;
+  background:#fff;border:1px solid #ebebeb;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+  transition:transform .2s;box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+.mi:hover .mi-icon{transform:scale(1.1) rotate(-6deg);}
+.mi-info{flex:1;}
+.mi-name{font-size:13px;font-weight:700;color:#1a1a1a;}
+.mi-desc{font-size:10px;color:#888;margin-top:1px;font-weight:500;}
+.mi-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;
+  color:var(--o2);letter-spacing:-.01em;
+  animation:pulse 4s ease-in-out infinite;
+}
+.mi-price.g{color:var(--g4);}
+
+/* stagger */
+.mi:nth-child(1){animation:in-right .35s .3s both}
+.mi:nth-child(2){animation:in-right .35s .37s both}
+.mi:nth-child(3){animation:in-right .35s .44s both}
+.mi:nth-child(4){animation:in-right .35s .51s both}
+.mi:nth-child(5){animation:in-right .35s .58s both}
+.mi:nth-child(6){animation:in-right .35s .65s both}
+.food-list .mi:nth-child(1){animation:in-right .35s .72s both}
+.food-list .mi:nth-child(2){animation:in-right .35s .79s both}
+
+/* Divider */
+.dvd{height:1px;background:linear-gradient(90deg,transparent,#e8d0b0,#c8e6c9,transparent);margin:0 0 18px;}
+
+/* Bottom promo banner */
+.promo{
+  background:linear-gradient(135deg,var(--g1) 0%,var(--g2) 100%);
+  border-radius:16px;padding:16px 20px;
+  display:flex;align-items:center;gap:14px;
+  border:1px solid rgba(201,168,76,0.2);
+  animation:in-up .5s .85s both;
+  position:relative;overflow:hidden;
+  margin-top:auto;
+}
+.promo::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gd),transparent);
+}
+/* shimmer sweep */
+.promo::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.04) 50%,transparent 70%);
+  background-size:300% 100%;
+  animation:shimmer 4s linear infinite;
+}
+.promo-icon{font-size:32px;animation:bob 3.5s ease-in-out infinite;flex-shrink:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.3));}
+.promo-text{flex:1;}
+.promo-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:2px;}
+.promo-sub{font-size:10px;color:rgba(255,255,255,0.45);}
+.promo-cta{
+  background:var(--o2);color:#fff;
+  font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:9px 18px;border-radius:10px;white-space:nowrap;
+  animation:pulse 2.5s ease-in-out infinite;
+  border:none;cursor:default;flex-shrink:0;
+  box-shadow:0 4px 16px rgba(230,74,25,0.4);
+}
+
+/* ── Bottom ticker ── */
+.bticker{
+  background:var(--g2);height:38px;overflow:hidden;display:flex;align-items:center;
+  border-top:1px solid rgba(201,168,76,0.1);
+  position:relative;
+}
+.bticker::before,.bticker::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2;}
+.bticker::before{left:0;background:linear-gradient(90deg,var(--g2),transparent);}
+.bticker::after{right:0;background:linear-gradient(-90deg,var(--g2),transparent);}
+.bt-track{display:flex;white-space:nowrap;animation:mq 16s linear infinite;}
+.bti{
+  display:flex;align-items:center;gap:8px;padding:0 20px;
+  font-size:10px;font-weight:600;color:rgba(255,255,255,.45);letter-spacing:.1em;
+}
+.bti strong{color:var(--gd);}
+.bti-sep{width:3px;height:3px;border-radius:50%;background:rgba(201,168,76,.25);}
+
+/* gold bottom line */
+.gold-line-bot{
+  height:3px;
+  background:linear-gradient(90deg,transparent 0%,var(--o2) 30%,var(--gd) 50%,var(--o2) 70%,transparent 100%);
+  background-size:200% 100%;
+  animation:shimmer 4s linear infinite reverse;
+}
+</style>
+</head>
+<body>
+
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<div class="wrap">
+<div class="card">
+
+  <div class="gold-line"></div>
+
+  <!-- Top ticker -->
+  <div class="ticker">
+    <div class="ticker-track" id="ttop"></div>
+  </div>
+
+  <div class="main">
+
+    <!-- ══ LEFT ══ -->
+    <div class="lp">
+
+      <!-- Hero (dark) -->
+      <div class="lp-hero">
+        <div class="hero-glow"></div>
+
+        <div class="hero-badge">
+          <span class="hb-dot"></span>
+          100% Buah Asli
+        </div>
+
+        <div class="brand-block">
+          <div class="brand-pre">Jus Buah Segar</div>
+          <div class="brand-name">An<span>nisa</span></div>
+        </div>
+        <div class="brand-line go"></div>
+        <p class="tagline">Diperas langsung dari buah pilihan terbaik. Tanpa pengawet, tanpa pewarna — murni alami.</p>
+
+        <!-- Fruit strip -->
+        <div class="fruit-strip">
+          <div class="fc"><span class="fc-e">🥑</span><span class="fc-n">Alpukat</span></div>
+          <div class="fc"><span class="fc-e">🍎</span><span class="fc-n">Apel</span></div>
+          <div class="fc"><span class="fc-e">🥭</span><span class="fc-n">Mangga</span></div>
+          <div class="fc"><span class="fc-e">🍊</span><span class="fc-n">Jeruk</span></div>
+          <div class="fc"><span class="fc-e">🐉</span><span class="fc-n">Buah Naga</span></div>
+          <div class="fc"><span class="fc-e">🍉</span><span class="fc-n">Semangka</span></div>
+          <div class="fc"><span class="fc-e">🍍</span><span class="fc-n">Nanas</span></div>
+          <div class="fc"><span class="fc-e">🍓</span><span class="fc-n">Stroberi</span></div>
+        </div>
+      </div>
+
+      <!-- Bottom cream section -->
+      <div class="lp-bottom">
+
+        <div class="section-tag">Keunggulan Kami</div>
+
+        <div class="pills">
+          <span class="pill pill-g">✦ Diperas Segar</span>
+          <span class="pill pill-g">🌿 Tanpa Pengawet</span>
+          <span class="pill pill-o">🔥 Harga Hemat</span>
+          <span class="pill pill-g">✓ Buah Pilihan</span>
+          <span class="pill pill-o">⭐ Favorit Keluarga</span>
+        </div>
+
+        <!-- Contact -->
+        <div class="ccard">
+          <div class="ccard-head">Pesan Sekarang</div>
+          <div class="crow">
+            <div class="cicon">📱</div>
+            <div>
+              <div class="ctext">0853-5749-2866</div>
+              <div class="csub">WhatsApp & Telepon</div>
+            </div>
+          </div>
+          <div class="crow">
+            <div class="cicon">📍</div>
+            <div>
+              <div class="ctext">Jl. Perumahan Belakang Gor</div>
+              <div class="csub">Buka setiap hari</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ RIGHT ══ -->
+    <div class="rp">
+
+      <div class="rp-head">
+        <div class="rp-title">Menu <em>Kami</em></div>
+        <div class="fresh-tag"><span class="ft-dot"></span>Fresh Today</div>
+      </div>
+
+      <!-- Minuman -->
+      <div class="slabel"><div class="slabel-bar"></div>Minuman <span style="color:#aaa;font-size:8px;font-weight:600;letter-spacing:.1em">&nbsp;·&nbsp; 6 Pilihan</span></div>
+
+      <div class="mlist">
+        <div class="mi">
+          <div class="mi-icon">🥑</div>
+          <div class="mi-info"><div class="mi-name">Jus Alpukat</div><div class="mi-desc">Creamy & bergizi tinggi</div></div>
+          <div class="mi-price">10K</div>
+        </div>
+        <div class="mi">
+          <div class="mi-icon">🍎</div>
+          <div class="mi-info"><div class="mi-name">Jus Apel</div><div class="mi-desc">Segar & manis alami</div></div>
+          <div class="mi-price">10K</div>
+        </div>
+        <div class="mi">
+          <div class="mi-icon">🥭</div>
+          <div class="mi-info"><div class="mi-name">Jus Mangga</div><div class="mi-desc">Favorit pelanggan</div></div>
+          <div class="mi-price">10K</div>
+        </div>
+        <div class="mi">
+          <div class="mi-icon">🐉</div>
+          <div class="mi-info"><div class="mi-name">Jus Buah Naga</div><div class="mi-desc">Kaya antioksidan</div></div>
+          <div class="mi-price">10K</div>
+        </div>
+        <div class="mi">
+          <div class="mi-icon">🍊</div>
+          <div class="mi-info"><div class="mi-name">Jeruk Peras</div><div class="mi-desc">Vitamin C tinggi</div></div>
+          <div class="mi-price">10K</div>
+        </div>
+        <div class="mi">
+          <div class="mi-icon">🧊</div>
+          <div class="mi-info"><div class="mi-name">Pop Ice</div><div class="mi-desc">Aneka rasa pilihan</div></div>
+          <div class="mi-price">5K</div>
+        </div>
+      </div>
+
+      <div class="dvd"></div>
+
+      <!-- Makanan -->
+      <div class="slabel"><div class="slabel-bar green"></div>Makanan <span style="color:#aaa;font-size:8px;font-weight:600;letter-spacing:.1em">&nbsp;·&nbsp; 2 Pilihan</span></div>
+
+      <div class="mlist food-list">
+        <div class="mi food">
+          <div class="mi-icon">🍳</div>
+          <div class="mi-info"><div class="mi-name">Nasi Goreng</div><div class="mi-desc">Spesial bumbu rahasia</div></div>
+          <div class="mi-price g">15K</div>
+        </div>
+        <div class="mi food">
+          <div class="mi-icon">🍜</div>
+          <div class="mi-info"><div class="mi-name">Mie Kwetiau</div><div class="mi-desc">Goreng atau kuah</div></div>
+          <div class="mi-price g">15K</div>
+        </div>
+      </div>
+
+      <!-- Promo strip -->
+      <div class="promo">
+        <div class="promo-icon">🌿</div>
+        <div class="promo-text">
+          <div class="promo-title">Sehat, Segar & Terjangkau!</div>
+          <div class="promo-sub">Diperas langsung dari buah asli pilihan</div>
+        </div>
+        <div class="promo-cta">Pesan Kini</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom ticker -->
+  <div class="bticker">
+    <div class="bt-track" id="tbot"></div>
+  </div>
+
+  <div class="gold-line-bot"></div>
+
+</div>
+</div>
+
+<script>
+const top_data=[
+  '🌿 100% Buah Asli','✨ Diperas Segar','💚 Tanpa Pengawet',
+  '⭐ Harga Terjangkau','🕐 Buka Setiap Hari','📍 Belakang Gor',
+  '🍃 Murni Alami','🥤 Sehat & Lezat'
+];
+const tt=document.getElementById('ttop');
+[...top_data,...top_data].forEach(d=>{
+  const s=document.createElement('span');
+  s.className='ti';
+  s.innerHTML=d+'<span class="ti-sep"></span>';
+  tt.appendChild(s);
+});
+
+const bot_data=[
+  {k:'WA',v:'0853-5749-2866'},{k:'Lokasi',v:'Belakang Gor'},
+  {k:'Buka',v:'Setiap Hari'},{k:'Mulai',v:'5 Ribu Aja'},
+  {k:'Segar',v:'Diperas Langsung'},{k:'Sehat',v:'Tanpa Pengawet'}
+];
+const tb=document.getElementById('tbot');
+[...bot_data,...bot_data,...bot_data].forEach(b=>{
+  const s=document.createElement('span');
+  s.className='bti';
+  s.innerHTML=`<strong>${b.k}</strong>${b.v}<span class="bti-sep"></span>`;
+  tb.appendChild(s);
+});
+
+// Price animation stagger
+document.querySelectorAll('.mi-price').forEach((el,i)=>{
+  el.style.animationDelay=`${i*.3}s`;
+});
+</script>
+</body>
+</html>
